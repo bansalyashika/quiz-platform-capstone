@@ -1,0 +1,19 @@
+:root {
+  --qp-primary: #0a66ff;
+  --qp-bg: #f5f6f8;
+  --qp-white: #ffffff;
+  --qp-border: #e3e6ea;
+  --qp-text: #1f2430;
+  --qp-muted: #6b7280;
+  --qp-danger: #e5484d;
+  --qp-success: #2e9e5b;
+
+  --qp-card-blue: #eaf1ff;
+  --qp-card-pink: #fbe9e9;
+  --qp-card-green: #e8f6ec;
+  --qp-option-footer: #eef3fb;
+  --qp-option-selected: #e8f0fe;
+
+  --qp-radius: 6px;
+  --qp-font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

@@ -1,5 +1,4 @@
 import {
-  Box,
   Button,
   Dialog,
   DialogContent,
@@ -24,31 +23,32 @@ const types: { value: QuestionType; label: string }[] = [
 
 export default function QuestionTypeModal({ open, onSelect, onClose }: Props) {
   return (
-    <Dialog open={open} fullWidth maxWidth="sm">
-      <DialogTitle sx={{ fontSize: 16, fontWeight: 700, pr: 6 }}>
+    <Dialog open={open} fullWidth maxWidth="sm" className="qtype-modal">
+      <DialogTitle className="qtype-modal__title">
         Select Question Type
         <IconButton
           aria-label="close"
           size="small"
           onClick={onClose}
-          sx={{ position: "absolute", right: 8, top: 8 }}
+          className="qtype-modal__close"
         >
           <CloseIcon fontSize="small" />
         </IconButton>
       </DialogTitle>
       <DialogContent>
-        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5, pt: 1 }}>
+        <div className="d-flex flex-wrap gap-2 pt-2">
           {types.map((t) => (
             <Button
               key={t.value}
               size="small"
               variant={t.value === "mcq-single" ? "contained" : "outlined"}
               onClick={() => onSelect(t.value)}
+              className="qtype-modal__btn"
             >
               {t.label}
             </Button>
           ))}
-        </Box>
+        </div>
       </DialogContent>
     </Dialog>
   );

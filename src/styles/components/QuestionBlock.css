@@ -1,0 +1,49 @@
+.qblock {
+  margin-top: 2rem;
+}
+
+.qblock__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.qblock .qblock__question {
+  margin-top: 0.5rem;
+}
+
+.qblock .qblock__add-option {
+  margin-top: 0.5rem;
+}
+
+.qblock .qblock__options {
+  margin-top: 0.25rem;
+}
+
+.qblock__option {
+  overflow: hidden;
+  border-radius: var(--qp-radius);
+}
+
+.qblock__option-footer {
+  min-height: 36px;
+  background: var(--qp-option-footer);
+}
+
+.qblock .qblock__correct {
+  margin: 0;
+}
+
+.qblock__correct-text {
+  font-size: 0.75rem;
+  color: var(--qp-muted);
+}
+
+.qblock__correct-text--on {
+  color: var(--qp-success);
+}
+
+.qblock__error {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--qp-danger);
+}

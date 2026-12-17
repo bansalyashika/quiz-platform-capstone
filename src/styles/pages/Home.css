@@ -1,0 +1,49 @@
+.home {
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .home {
+    margin-top: 6rem;
+  }
+}
+
+.home .home__card {
+  border-radius: var(--qp-radius);
+  transition: transform 0.15s ease;
+}
+
+.home .home__card:hover {
+  transform: translateY(-3px);
+}
+
+.home .home__card--blue {
+  background: var(--qp-card-blue);
+}
+
+.home .home__card--pink {
+  background: var(--qp-card-pink);
+}
+
+.home .home__card--green {
+  background: var(--qp-card-green);
+}
+
+.home .home__card .home__action {
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.home .home__card .home__icon {
+  font-size: 3rem;
+  opacity: 0.55;
+}
+
+.home__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}

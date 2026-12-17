@@ -1,10 +1,4 @@
-import {
-  Card,
-  CardActionArea,
-  Container,
-  Grid,
-  Typography,
-} from "@mui/material";
+import { Card, CardActionArea, Grid } from "@mui/material";
 import AddCircleOutlinedIcon from "@mui/icons-material/AddCircleOutlined";
 import ListAltIcon from "@mui/icons-material/ListAlt";
 import PlayCircleOutlinedIcon from "@mui/icons-material/PlayCircleOutlined";
@@ -14,14 +8,14 @@ const cards = [
   {
     title: "Create New Quiz",
     to: "/create-quiz",
-    bg: "#eaf1ff",
+    color: "blue",
     icon: AddCircleOutlinedIcon,
   },
-  { title: "My Quizes", to: "/my-quiz", bg: "#fbe9e9", icon: ListAltIcon },
+  { title: "My Quizes", to: "/my-quiz", color: "pink", icon: ListAltIcon },
   {
     title: "Play Quiz",
     to: "/auth",
-    bg: "#e8f6ec",
+    color: "green",
     icon: PlayCircleOutlinedIcon,
   },
 ];
@@ -30,30 +24,22 @@ export default function Home() {
   const navigate = useNavigate();
 
   return (
-    <Container maxWidth="lg" sx={{ mt: { xs: 4, md: 10 } }}>
+    <div className="container home">
       <Grid container spacing={3}>
-        {cards.map(({ title, to, bg, icon: Icon }) => (
+        {cards.map(({ title, to, color, icon: Icon }) => (
           <Grid key={title} size={{ xs: 12, sm: 6, md: 4 }}>
-            <Card elevation={0} sx={{ bgcolor: bg }}>
+            <Card elevation={0} className={`home__card home__card--${color}`}>
               <CardActionArea
                 onClick={() => navigate(to)}
-                sx={{
-                  height: 180,
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  gap: 1,
-                }}
+                className="home__action"
               >
-                <Icon sx={{ fontSize: 48, opacity: 0.6 }} />
-                <Typography variant="h6" sx={{ fontWeight: 700 }}>
-                  {title}
-                </Typography>
+                <Icon className="home__icon" />
+                <span className="home__title">{title}</span>
               </CardActionArea>
             </Card>
           </Grid>
         ))}
       </Grid>
-    </Container>
+    </div>
   );
 }

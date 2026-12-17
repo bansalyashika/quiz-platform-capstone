@@ -1,16 +1,11 @@
 import { useState } from "react";
 import {
   Alert,
-  Box,
   Button,
-  Container,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
-  Paper,
-  Stack,
-  Typography,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import QuestionTypeModal from "../components/QuestionTypeModal";
@@ -33,6 +28,12 @@ export default function CreateQuiz() {
   const [errors, setErrors] = useState<QuizErrors | null>(null);
   const [successOpen, setSuccessOpen] = useState(false);
 
+  // once errors are showing, re-check on every change so they clear as soon as the problem is fixed
+  const handleChange = (next: typeof draft) => {
+    setDraft(next);
+    if (errors) setErrors(validateQuiz(next));
+  };
+
   const handleSave = () => {
     const found = validateQuiz(draft);
     setErrors(found);
@@ -48,28 +49,26 @@ export default function CreateQuiz() {
   };
 
   return (
-    <Container maxWidth="md" sx={{ mt: 4, mb: 6 }}>
+    <div className="container create">
       <QuestionTypeModal
         open={type === null}
         onSelect={setType}
         onClose={() => navigate("/")}
       />
 
-      <Typography variant="h5" sx={{ mb: 3, fontWeight: 700 }}>
-        Create New Quiz
-      </Typography>
+      <h1 className="qp-page-title create__title">Create New Quiz</h1>
 
-      <Paper variant="outlined" sx={{ overflow: "hidden", bgcolor: "#fff" }}>
-        <Box sx={{ p: { xs: 2, sm: 4 } }}>
+      <div className="create__card card">
+        <div className="create__body">
           <QuizForm
             draft={draft}
             errors={errors}
-            onChange={setDraft}
+            onChange={handleChange}
             showQuestions={type === "mcq-single"}
           />
 
           {type !== null && type !== "mcq-single" && (
-            <Stack spacing={2} sx={{ mt: 3, alignItems: "flex-start" }}>
+            <div className="create__notice d-flex flex-column align-items-start gap-2">
               <Alert severity="info">
                 This question type is not implemented yet. Please choose MCQ
                 (single correct).
@@ -77,20 +76,11 @@ export default function CreateQuiz() {
               <Button variant="outlined" onClick={() => setType(null)}>
                 Change question type
               </Button>
-            </Stack>
+            </div>
           )}
-        </Box>
+        </div>
 
-        <Box
-          sx={{
-            bgcolor: "background.default",
-            borderTop: 1,
-            borderColor: "divider",
-            p: 2,
-            display: "flex",
-            justifyContent: "flex-end",
-          }}
-        >
+        <div className="create__footer d-flex justify-content-end">
           <Button
             variant="contained"
             onClick={handleSave}
@@ -98,14 +88,12 @@ export default function CreateQuiz() {
           >
             Save
           </Button>
-        </Box>
-      </Paper>
+        </div>
+      </div>
 
       <Dialog open={successOpen} onClose={handleClose}>
         <DialogTitle>Success</DialogTitle>
-        <DialogContent>
-          <Typography>Question created successfully</Typography>
-        </DialogContent>
+        <DialogContent>Question created successfully</DialogContent>
         <DialogActions>
           <Button onClick={() => navigate("/my-quiz")}>
             View all questions
@@ -113,6 +101,6 @@ export default function CreateQuiz() {
           <Button onClick={handleClose}>Close</Button>
         </DialogActions>
       </Dialog>
-    </Container>
+    </div>
   );
 }

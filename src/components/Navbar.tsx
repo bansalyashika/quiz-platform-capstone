@@ -1,4 +1,4 @@
-import { AppBar, Box, Button, Toolbar, Typography } from "@mui/material";
+import { Button } from "@mui/material";
 import { NavLink } from "react-router-dom";
 import { useAppSelector } from "../redux/hooks";
 
@@ -12,48 +12,32 @@ export default function Navbar() {
   const fullName = useAppSelector((state) => state.user.fullName);
 
   return (
-    <AppBar
-      position="static"
-      elevation={0}
-      sx={{ bgcolor: "#fff", color: "#000", borderBottom: "1px solid #eee" }}
-    >
-      <Toolbar
-        sx={{
-          justifyContent: "space-between",
-          flexWrap: "wrap",
-          px: { xs: 2, md: 6 },
-        }}
-      >
-        {/* Swap this for <img src={logo} /> once you export the logo from Figma into src/assets */}
-        <Typography
-          variant="h6"
-          component={NavLink}
+    <header className="navbar-qp">
+      <nav className="navbar-qp__inner d-flex flex-wrap align-items-center justify-content-between">
+        {/* Replace the two spans with <img src={logo} /> once the Figma logo is exported */}
+        <NavLink
           to="/"
-          sx={{ color: "inherit", textDecoration: "none", fontWeight: 700 }}
+          className="navbar-qp__brand d-flex align-items-center text-decoration-none"
         >
-          Quiz Platform
-        </Typography>
+          <span className="navbar-qp__logo-mark">AI</span>
+          <span className="navbar-qp__logo-text">maBetter</span>
+        </NavLink>
 
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+        <div className="navbar-qp__links d-flex flex-wrap align-items-center gap-1">
           {links.map((link) => (
             <Button
               key={link.label}
               component={NavLink}
               to={link.to}
               end={link.to === "/"}
-              sx={{
-                color: "text.primary",
-                "&.active": { color: "primary.main" },
-              }}
+              className="navbar-qp__link"
             >
               {link.label}
             </Button>
           ))}
-          {fullName && (
-            <Typography sx={{ ml: 2, fontWeight: 600 }}>{fullName}</Typography>
-          )}
-        </Box>
-      </Toolbar>
-    </AppBar>
+          {fullName && <span className="navbar-qp__user">{fullName}</span>}
+        </div>
+      </nav>
+    </header>
   );
 }

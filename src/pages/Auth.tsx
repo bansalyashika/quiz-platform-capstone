@@ -1,14 +1,5 @@
 import { useState } from "react";
-import {
-  Alert,
-  Box,
-  Button,
-  Container,
-  MenuItem,
-  Paper,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { Alert, Button, MenuItem, TextField } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { setFullName } from "../redux/actions/userActions";
 import { useAppDispatch, useAppSelector } from "../redux/hooks";
@@ -42,8 +33,8 @@ export default function Auth() {
   };
 
   return (
-    <Container maxWidth="sm" sx={{ mt: 8, mb: 6 }}>
-      <Paper elevation={0} sx={{ p: { xs: 2, sm: 4 } }}>
+    <div className="container auth">
+      <div className="auth__card qp-card">
         {!selected ? (
           <Alert severity="info">
             No active quiz available. Create a quiz, or turn one Active on the
@@ -59,7 +50,7 @@ export default function Auth() {
                 label="Choose a quiz"
                 value={selected.id}
                 onChange={(e) => setQuizId(e.target.value)}
-                sx={{ mb: 3 }}
+                className="auth__select"
               >
                 {playable.map((q) => (
                   <MenuItem key={q.id} value={q.id}>
@@ -69,20 +60,16 @@ export default function Auth() {
               </TextField>
             )}
 
-            <Typography variant="h6" sx={{ fontWeight: 700 }}>
-              {selected.title}
-            </Typography>
-            <Typography
-              variant="body2"
-              sx={{ mt: 1, mb: 3, whiteSpace: "pre-wrap" }}
-            >
+            <h2 className="auth__title">{selected.title}</h2>
+            <p className="auth__description">
               {selected.description || "Test your knowledge with this quiz."}
-            </Typography>
+            </p>
 
-            <Typography variant="caption" sx={{ fontWeight: 700 }}>
+            <label htmlFor="fullName" className="auth__label">
               Enter your name
-            </Typography>
+            </label>
             <TextField
+              id="fullName"
               fullWidth
               size="small"
               name="fullName"
@@ -96,17 +83,16 @@ export default function Auth() {
               onKeyDown={(e) => e.key === "Enter" && handleStart()}
               error={!!error}
               helperText={error}
-              sx={{ mt: 0.5 }}
             />
 
-            <Box sx={{ mt: 3 }}>
+            <div className="auth__actions">
               <Button variant="contained" onClick={handleStart}>
                 Start Quiz
               </Button>
-            </Box>
+            </div>
           </>
         )}
-      </Paper>
-    </Container>
+      </div>
+    </div>
   );
 }

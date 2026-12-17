@@ -1,0 +1,13 @@
+.quizform__head {
+  padding: 1rem;
+  border: 1px solid var(--qp-border);
+  border-radius: var(--qp-radius);
+}
+
+.quizform__head .quizform__description {
+  margin-top: 1rem;
+}
+
+.quizform__add {
+  margin-top: 2rem;
+}

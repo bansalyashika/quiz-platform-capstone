@@ -1,15 +1,11 @@
 import { useState, type ReactNode } from "react";
 import {
-  Box,
   Button,
   Checkbox,
   FormControlLabel,
-  FormHelperText,
   Grid,
   IconButton,
-  Paper,
   TextField,
-  Typography,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
@@ -27,23 +23,14 @@ interface Props {
 
 function OptionCard({ top, footer }: { top: ReactNode; footer: ReactNode }) {
   return (
-    <Paper variant="outlined" sx={{ overflow: "hidden" }}>
-      <Box sx={{ p: 1.5, display: "flex", alignItems: "center", gap: 1 }}>
+    <div className="qblock__option card">
+      <div className="qblock__option-top d-flex align-items-center gap-2 p-2">
         {top}
-      </Box>
-      <Box
-        sx={{
-          bgcolor: "#eef3fb",
-          px: 1.5,
-          minHeight: 36,
-          display: "flex",
-          justifyContent: "flex-end",
-          alignItems: "center",
-        }}
-      >
+      </div>
+      <div className="qblock__option-footer d-flex justify-content-end align-items-center px-2">
         {footer}
-      </Box>
-    </Paper>
+      </div>
+    </div>
   );
 }
 
@@ -88,18 +75,9 @@ export default function QuestionBlock({
     });
 
   return (
-    <Box sx={{ mt: 4 }}>
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "flex-end",
-          alignItems: "center",
-          gap: 1,
-        }}
-      >
-        <Typography variant="caption" sx={{ fontWeight: 700 }}>
-          Question {index + 1}
-        </Typography>
+    <div className="qblock">
+      <div className="d-flex justify-content-end align-items-center gap-2">
+        <span className="qblock__label">Question {index + 1}</span>
         {canRemove && (
           <IconButton
             size="small"
@@ -110,7 +88,7 @@ export default function QuestionBlock({
             <DeleteOutlinedIcon fontSize="small" />
           </IconButton>
         )}
-      </Box>
+      </div>
 
       <TextField
         fullWidth
@@ -120,19 +98,19 @@ export default function QuestionBlock({
         onChange={(e) => onChange({ ...data, question: e.target.value })}
         error={!!errors.question}
         helperText={errors.question}
-        sx={{ mt: 1 }}
+        className="qblock__question"
       />
 
       <Button
         startIcon={<AddIcon />}
         onClick={() => setAdding(true)}
         disabled={adding}
-        sx={{ mt: 1 }}
+        className="qblock__add-option"
       >
         Add Option
       </Button>
 
-      <Grid container spacing={2} sx={{ mt: 0.5 }}>
+      <Grid container spacing={2} className="qblock__options">
         {data.options.map((opt) => {
           const isCorrect = data.correctOptionId === opt.id;
           return (
@@ -159,7 +137,7 @@ export default function QuestionBlock({
                 footer={
                   <FormControlLabel
                     labelPlacement="start"
-                    sx={{ m: 0 }}
+                    className="qblock__correct"
                     control={
                       <Checkbox
                         size="small"
@@ -169,12 +147,11 @@ export default function QuestionBlock({
                       />
                     }
                     label={
-                      <Typography
-                        variant="caption"
-                        color={isCorrect ? "success.main" : "text.secondary"}
+                      <span
+                        className={`qblock__correct-text ${isCorrect ? "qblock__correct-text--on" : ""}`}
                       >
                         correct answer
-                      </Typography>
+                      </span>
                     }
                   />
                 }
@@ -219,16 +196,8 @@ export default function QuestionBlock({
         )}
       </Grid>
 
-      {errors.options && (
-        <FormHelperText error sx={{ mt: 1 }}>
-          {errors.options}
-        </FormHelperText>
-      )}
-      {errors.correct && (
-        <FormHelperText error sx={{ mt: 1 }}>
-          {errors.correct}
-        </FormHelperText>
-      )}
-    </Box>
+      {errors.options && <p className="qblock__error">{errors.options}</p>}
+      {errors.correct && <p className="qblock__error">{errors.correct}</p>}
+    </div>
   );
 }

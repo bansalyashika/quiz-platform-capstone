@@ -1,14 +1,10 @@
 import { useState } from "react";
 import {
   Alert,
-  Box,
   Button,
-  Container,
   FormControlLabel,
-  Paper,
   Radio,
   RadioGroup,
-  Typography,
 } from "@mui/material";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { setResult } from "../redux/actions/userActions";
@@ -32,9 +28,9 @@ export default function PlayQuiz() {
 
   if (!quiz || quiz.status !== "Active" || quiz.questions.length === 0) {
     return (
-      <Container maxWidth="sm" sx={{ mt: 8 }}>
+      <div className="container play">
         <Alert severity="warning">This quiz is not available to play.</Alert>
-      </Container>
+      </div>
     );
   }
 
@@ -54,25 +50,14 @@ export default function PlayQuiz() {
   };
 
   return (
-    <Container maxWidth="sm" sx={{ mt: 6, mb: 6 }}>
-      <Paper elevation={0}>
-        <Box
-          sx={{
-            p: 1.5,
-            textAlign: "center",
-            borderBottom: 1,
-            borderColor: "divider",
-          }}
-        >
-          <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-            {quiz.title}
-          </Typography>
-        </Box>
+    <div className="container play">
+      <div className="play__card qp-card">
+        <div className="play__header text-center">{quiz.title}</div>
 
-        <Box sx={{ p: { xs: 2, sm: 3 } }}>
-          <Typography variant="body2" sx={{ fontWeight: 600, mb: 2 }}>
+        <div className="play__body">
+          <p className="play__question">
             {current + 1}. {question.question}
-          </Typography>
+          </p>
 
           <RadioGroup
             value={selected}
@@ -86,36 +71,16 @@ export default function PlayQuiz() {
                 value={opt.id}
                 control={<Radio size="small" />}
                 label={opt.text}
-                sx={{
-                  m: 0,
-                  mb: 1,
-                  px: 1,
-                  borderRadius: 1,
-                  bgcolor: selected === opt.id ? "#e8f0fe" : "#f5f6f8",
-                }}
+                className={`play__option ${selected === opt.id ? "play__option--selected" : ""}`}
               />
             ))}
           </RadioGroup>
 
-          <Box
-            sx={{
-              mt: 3,
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
-            <Typography variant="caption" sx={{ fontWeight: 700 }}>
+          <div className="play__footer d-flex justify-content-between align-items-center">
+            <span className="play__count">
               Question {current + 1}
-              <Typography
-                component="span"
-                variant="caption"
-                color="text.secondary"
-              >
-                {" "}
-                / {total}
-              </Typography>
-            </Typography>
+              <span className="play__count-total"> / {total}</span>
+            </span>
 
             {isLast ? (
               <Button
@@ -134,9 +99,9 @@ export default function PlayQuiz() {
                 Next question
               </Button>
             )}
-          </Box>
-        </Box>
-      </Paper>
-    </Container>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

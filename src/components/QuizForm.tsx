@@ -1,4 +1,4 @@
-import { Box, Button, TextField } from "@mui/material";
+import { Button, TextField } from "@mui/material";
 import AddCircleOutlinedIcon from "@mui/icons-material/AddCircleOutlined";
 import QuestionBlock from "./QuestionBlock";
 import type { QuizQuestion } from "../types/quiz";
@@ -34,7 +34,7 @@ export default function QuizForm({
 
   return (
     <>
-      <Box sx={{ p: 2, border: 1, borderColor: "divider", borderRadius: 1 }}>
+      <div className="quizform__head">
         <TextField
           fullWidth
           name="title"
@@ -52,9 +52,9 @@ export default function QuizForm({
           placeholder="Add Description"
           value={draft.description}
           onChange={(e) => onChange({ ...draft, description: e.target.value })}
-          sx={{ mt: 2 }}
+          className="quizform__description"
         />
-      </Box>
+      </div>
 
       {showQuestions && (
         <>
@@ -70,7 +70,7 @@ export default function QuizForm({
             />
           ))}
 
-          <Box sx={{ textAlign: "center", mt: 4 }}>
+          <div className="quizform__add text-center">
             <Button
               variant="outlined"
               startIcon={<AddCircleOutlinedIcon />}
@@ -78,7 +78,7 @@ export default function QuizForm({
             >
               Add Question
             </Button>
-          </Box>
+          </div>
         </>
       )}
     </>

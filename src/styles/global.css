@@ -1,0 +1,18 @@
+body {
+  background: var(--qp-bg);
+  color: var(--qp-text);
+  font-family: var(--qp-font);
+}
+
+/* shared page heading used on Create Quiz and My Quizes */
+.qp-page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* shared white card used on Auth, Play Quiz and Result */
+.qp-card {
+  background: var(--qp-white);
+  border-radius: var(--qp-radius);
+}

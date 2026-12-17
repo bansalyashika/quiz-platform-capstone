@@ -1,0 +1,26 @@
+.result {
+  max-width: 440px;
+  margin-top: 4rem;
+  margin-bottom: 3rem;
+}
+
+.result__card {
+  padding: 2rem;
+}
+
+.result .result__icon {
+  font-size: 3.5rem;
+  color: #f4a261;
+}
+
+.result__congrats {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--qp-danger);
+}
+
+.result__score {
+  margin: 1.5rem 0 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+}

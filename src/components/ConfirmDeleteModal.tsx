@@ -5,7 +5,6 @@ import {
   DialogContent,
   DialogTitle,
   IconButton,
-  Typography,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 
@@ -17,25 +16,31 @@ interface Props {
 
 export default function ConfirmDeleteModal({ open, onYes, onNo }: Props) {
   return (
-    <Dialog open={open} onClose={onNo} fullWidth maxWidth="xs">
-      <DialogTitle sx={{ fontSize: 16, fontWeight: 700, pr: 6 }}>
+    <Dialog
+      open={open}
+      onClose={onNo}
+      fullWidth
+      maxWidth="xs"
+      className="delete-modal"
+    >
+      <DialogTitle className="delete-modal__title">
         Are you sure you want to Delete
         <IconButton
           aria-label="close"
           size="small"
           onClick={onNo}
-          sx={{ position: "absolute", right: 8, top: 8 }}
+          className="delete-modal__close"
         >
           <CloseIcon fontSize="small" />
         </IconButton>
       </DialogTitle>
       <DialogContent>
-        <Typography variant="body2">
+        <p className="delete-modal__text">
           Deleting this file will result in loosing the file permanently and is
           not recoverable
-        </Typography>
+        </p>
       </DialogContent>
-      <DialogActions sx={{ justifyContent: "flex-start", px: 3, pb: 2 }}>
+      <DialogActions className="delete-modal__actions">
         <Button size="small" variant="contained" color="error" onClick={onYes}>
           Yes
         </Button>
