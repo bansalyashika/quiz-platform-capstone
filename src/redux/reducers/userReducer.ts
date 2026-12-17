@@ -1,4 +1,5 @@
 import type { UnknownAction } from "redux";
+import { SET_USER } from "../actionTypes";
 
 export interface UserState {
   fullName: string;
@@ -11,7 +12,7 @@ export default function userReducer(
   action: UnknownAction,
 ): UserState {
   switch (action.type) {
-    case "SET_USER":
+    case SET_USER:
       return { ...state, fullName: action.payload as string };
     default:
       return state;
