@@ -1,0 +1,57 @@
+.play {
+  max-width: 540px;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+}
+
+.play__header {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--qp-border);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.play__body {
+  padding: 1.25rem;
+}
+
+@media (min-width: 576px) {
+  .play__body {
+    padding: 1.5rem;
+  }
+}
+
+.play__question {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.play .play__option {
+  margin: 0 0 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--qp-radius);
+  background: var(--qp-bg);
+}
+
+.play .play__option .MuiFormControlLabel-label {
+  font-size: 0.8rem;
+}
+
+.play .play__option--selected {
+  background: var(--qp-option-selected);
+}
+
+.play__footer {
+  margin-top: 1.5rem;
+}
+
+.play__count {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.play__count-total {
+  font-weight: 400;
+  color: var(--qp-muted);
+}

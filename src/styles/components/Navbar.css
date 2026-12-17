@@ -1,0 +1,50 @@
+.navbar-qp {
+  background: var(--qp-white);
+  border-bottom: 1px solid var(--qp-border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-qp__inner {
+  padding: 0.5rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .navbar-qp__inner {
+    padding: 0.5rem 3rem;
+  }
+}
+
+.navbar-qp__brand {
+  gap: 0.35rem;
+}
+
+.navbar-qp__logo-mark {
+  background: var(--qp-danger);
+  color: var(--qp-white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+}
+
+.navbar-qp__logo-text {
+  color: var(--qp-text);
+  font-weight: 600;
+}
+
+.navbar-qp .navbar-qp__link {
+  padding: 0.25rem 0.5rem;
+  color: var(--qp-text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.navbar-qp .navbar-qp__link.active {
+  color: var(--qp-primary);
+}
+
+.navbar-qp__user {
+  margin-left: 0.5rem;
+  font-weight: 600;
+  white-space: nowrap;
+}

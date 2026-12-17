@@ -26,6 +26,12 @@ export default function EditQuizDialog({ quiz, onSave, onClose }: Props) {
   });
   const [errors, setErrors] = useState<QuizErrors | null>(null);
 
+  // once errors are showing, re-check on every change so they clear as soon as the problem is fixed
+  const handleChange = (next: DraftQuiz) => {
+    setDraft(next);
+    if (errors) setErrors(validateQuiz(next));
+  };
+
   const handleSave = () => {
     const found = validateQuiz(draft);
     setErrors(found);
@@ -42,12 +48,19 @@ export default function EditQuizDialog({ quiz, onSave, onClose }: Props) {
   };
 
   return (
-    <Dialog open onClose={onClose} fullWidth maxWidth="md" scroll="paper">
-      <DialogTitle sx={{ fontWeight: 700 }}>Edit Quiz</DialogTitle>
+    <Dialog
+      open
+      onClose={onClose}
+      fullWidth
+      maxWidth="md"
+      scroll="paper"
+      className="edit-modal"
+    >
+      <DialogTitle className="edit-modal__title">Edit Quiz</DialogTitle>
       <DialogContent dividers>
-        <QuizForm draft={draft} errors={errors} onChange={setDraft} />
+        <QuizForm draft={draft} errors={errors} onChange={handleChange} />
       </DialogContent>
-      <DialogActions sx={{ px: 3, py: 2 }}>
+      <DialogActions className="edit-modal__actions">
         <Button onClick={onClose}>Cancel</Button>
         <Button variant="contained" onClick={handleSave}>
           Save

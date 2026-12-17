@@ -1,0 +1,42 @@
+.auth {
+  max-width: 540px;
+  margin-top: 4rem;
+  margin-bottom: 3rem;
+}
+
+.auth__card {
+  padding: 1.5rem;
+}
+
+@media (min-width: 576px) {
+  .auth__card {
+    padding: 2rem;
+  }
+}
+
+.auth .auth__select {
+  margin-bottom: 1.5rem;
+}
+
+.auth__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.auth__description {
+  margin: 0.5rem 0 1.5rem;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}
+
+.auth__label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.auth__actions {
+  margin-top: 1.5rem;
+}

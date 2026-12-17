@@ -1,11 +1,8 @@
 import { useState } from "react";
 import {
-  Box,
   Button,
-  Container,
   IconButton,
   Link,
-  Paper,
   Switch,
   Table,
   TableBody,
@@ -13,7 +10,6 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  Typography,
 } from "@mui/material";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
@@ -38,26 +34,15 @@ export default function MyQuiz() {
   const editing = quizzes.find((q) => q.id === editId);
 
   return (
-    <Container maxWidth="md" sx={{ mt: 6, mb: 6 }}>
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: 2,
-          mb: 3,
-        }}
-      >
-        <Typography variant="h5" sx={{ fontWeight: 700 }}>
-          My Quizes
-        </Typography>
+    <div className="container myquiz">
+      <div className="myquiz__head d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h1 className="qp-page-title">My Quizes</h1>
         <Button variant="contained" onClick={() => navigate("/create-quiz")}>
           Create New Quiz
         </Button>
-      </Box>
+      </div>
 
-      <TableContainer component={Paper} elevation={0}>
+      <TableContainer className="myquiz__table">
         <Table size="small">
           <TableHead>
             <TableRow>
@@ -71,7 +56,7 @@ export default function MyQuiz() {
           <TableBody>
             {quizzes.length === 0 && (
               <TableRow>
-                <TableCell colSpan={5} align="center" sx={{ py: 4 }}>
+                <TableCell colSpan={5} align="center" className="myquiz__empty">
                   No quizzes yet. Click “Create New Quiz” to add one.
                 </TableCell>
               </TableRow>
@@ -83,17 +68,15 @@ export default function MyQuiz() {
                   <Link
                     component="button"
                     underline="hover"
-                    color="inherit"
+                    className="myquiz__title-link"
                     onClick={() => setEditId(quiz.id)}
                   >
                     {quiz.title}
                   </Link>
                 </TableCell>
                 <TableCell>
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-                    <Typography variant="caption" sx={{ minWidth: 50 }}>
-                      {quiz.status}
-                    </Typography>
+                  <div className="d-flex align-items-center gap-1">
+                    <span className="myquiz__status">{quiz.status}</span>
                     <Switch
                       size="small"
                       color="success"
@@ -105,7 +88,7 @@ export default function MyQuiz() {
                         },
                       }}
                     />
-                  </Box>
+                  </div>
                 </TableCell>
                 <TableCell>{formatCreatedOn(quiz.createdAt)}</TableCell>
                 <TableCell align="right">
@@ -150,6 +133,6 @@ export default function MyQuiz() {
           }}
         />
       )}
-    </Container>
+    </div>
   );
 }

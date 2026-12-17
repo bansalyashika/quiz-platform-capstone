@@ -1,0 +1,16 @@
+.qtype-modal .qtype-modal__title {
+  position: relative;
+  padding-right: 3rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.qtype-modal .qtype-modal__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.qtype-modal .qtype-modal__btn {
+  font-size: 0.8rem;
+}

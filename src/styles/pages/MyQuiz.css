@@ -1,0 +1,39 @@
+.myquiz {
+  max-width: 900px;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+}
+
+.myquiz__head {
+  margin-bottom: 1.5rem;
+}
+
+.myquiz .myquiz__table {
+  background: var(--qp-white);
+  border-radius: var(--qp-radius);
+}
+
+.myquiz .myquiz__table .MuiTableCell-head {
+  font-size: 0.75rem;
+  color: var(--qp-muted);
+}
+
+.myquiz .myquiz__table .MuiTableCell-body {
+  font-size: 0.8rem;
+}
+
+.myquiz .myquiz__title-link {
+  color: var(--qp-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.myquiz__status {
+  min-width: 52px;
+  font-size: 0.75rem;
+}
+
+.myquiz .myquiz__table .myquiz__empty {
+  padding: 2rem 1rem;
+}

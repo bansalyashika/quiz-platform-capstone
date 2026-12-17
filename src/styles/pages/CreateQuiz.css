@@ -1,0 +1,35 @@
+.create {
+  max-width: 900px;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+}
+
+.create__title {
+  margin-bottom: 1.5rem;
+}
+
+.create__card {
+  overflow: hidden;
+  border-radius: var(--qp-radius);
+  background: var(--qp-white);
+}
+
+.create__body {
+  padding: 1rem;
+}
+
+@media (min-width: 576px) {
+  .create__body {
+    padding: 2rem;
+  }
+}
+
+.create__notice {
+  margin-top: 1.5rem;
+}
+
+.create__footer {
+  padding: 1rem;
+  background: var(--qp-bg);
+  border-top: 1px solid var(--qp-border);
+}
