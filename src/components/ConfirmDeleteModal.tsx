@@ -7,45 +7,57 @@ import {
   IconButton,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
+import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
 
 interface Props {
   open: boolean;
   onYes: () => void;
   onNo: () => void;
+  quizTitle: string;
 }
 
-export default function ConfirmDeleteModal({ open, onYes, onNo }: Props) {
+export default function ConfirmDeleteModal({ open, onYes, onNo, quizTitle }: Props) {
   return (
     <Dialog
       open={open}
       onClose={onNo}
-      fullWidth
-      maxWidth="xs"
       className="delete-modal"
+      slotProps={{
+        paper: { className: "delete-modal__paper" },
+        backdrop: { className: "delete-modal__backdrop" },
+      }}
+      aria-labelledby="delete-modal-title"
     >
-      <DialogTitle className="delete-modal__title">
-        Are you sure you want to Delete
-        <IconButton
-          aria-label="close"
-          size="small"
-          onClick={onNo}
-          className="delete-modal__close"
-        >
-          <CloseIcon fontSize="small" />
-        </IconButton>
-      </DialogTitle>
-      <DialogContent>
+      <IconButton
+        aria-label="Close"
+        onClick={onNo}
+        className="delete-modal__close"
+      >
+        <CloseIcon />
+      </IconButton>
+      <DialogContent className="delete-modal__content">
+        <span className="delete-modal__icon" aria-hidden="true">
+          <DeleteOutlinedIcon />
+        </span>
+        <DialogTitle id="delete-modal-title" className="delete-modal__title">
+          Delete this quiz?
+        </DialogTitle>
         <p className="delete-modal__text">
-          Deleting this file will result in loosing the file permanently and is
-          not recoverable
+          <strong>{quizTitle}</strong> will be permanently deleted. This can't
+          be undone.
         </p>
       </DialogContent>
       <DialogActions className="delete-modal__actions">
-        <Button size="small" variant="contained" color="error" onClick={onYes}>
-          Yes
+        <Button className="delete-modal__cancel" onClick={onNo}>
+          Cancel
         </Button>
-        <Button size="small" variant="contained" color="error" onClick={onNo}>
-          No
+        <Button
+          className="delete-modal__confirm"
+          variant="contained"
+          color="error"
+          onClick={onYes}
+        >
+          Delete quiz
         </Button>
       </DialogActions>
     </Dialog>

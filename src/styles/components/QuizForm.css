@@ -1,13 +1,40 @@
 .quizform__head {
-  padding: 1rem;
+  padding: 1.25rem;
   border: 1px solid var(--qp-border);
-  border-radius: var(--qp-radius);
+  border-radius: 12px;
+  background: var(--qp-white);
 }
 
-.quizform__head .quizform__description {
-  margin-top: 1rem;
+.quizform__head .quizform__heading,
+.quizform__heading--questions {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 
-.quizform__add {
+.quizform__heading--questions {
   margin-top: 2rem;
+}
+
+.quizform__head .quizform__label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.quizform__head .quizform__label--spaced {
+  margin-top: 1.25rem;
+}
+
+.quizform__heading--questions + .qblock {
+  margin-top: 0;
+}
+
+.quizform__add.MuiButton-root {
+  margin-top: 1.25rem;
+  padding: 0.875rem;
+  border-style: dashed;
+  border-width: 2px;
+  border-radius: 12px;
 }

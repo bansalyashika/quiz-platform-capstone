@@ -12,6 +12,7 @@
 @import "./styles/components/QuizForm.css";
 @import "./styles/components/ConfirmDeleteModal.css";
 @import "./styles/components/EditQuizDialog.css";
+@import "./styles/components/SuccessModal.css";
 
 /* 4. One CSS file per page */
 @import "./styles/pages/Home.css";

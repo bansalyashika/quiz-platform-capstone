@@ -35,19 +35,31 @@ export default function QuizForm({
   return (
     <>
       <div className="quizform__head">
+        {showQuestions && <h2 className="quizform__heading">Quiz details</h2>}
+        <label htmlFor="quiz-title" className="quizform__label">
+          Quiz title
+        </label>
         <TextField
           fullWidth
+          id="quiz-title"
           name="title"
           placeholder="Type your Quiz Title"
           value={draft.title}
           onChange={(e) => onChange({ ...draft, title: e.target.value })}
           error={!!errors?.title}
-          helperText={errors?.title}
+          helperText={errors?.title ?? "10 to 30 characters"}
         />
+        <label
+          htmlFor="quiz-description"
+          className="quizform__label quizform__label--spaced"
+        >
+          Description (optional)
+        </label>
         <TextField
           fullWidth
           multiline
           minRows={4}
+          id="quiz-description"
           name="description"
           placeholder="Add Description"
           value={draft.description}
@@ -58,6 +70,9 @@ export default function QuizForm({
 
       {showQuestions && (
         <>
+          <h2 className="quizform__heading quizform__heading--questions">
+            Questions
+          </h2>
           {draft.questions.map((q, i) => (
             <QuestionBlock
               key={q.id}
@@ -70,15 +85,15 @@ export default function QuizForm({
             />
           ))}
 
-          <div className="quizform__add text-center">
-            <Button
-              variant="outlined"
-              startIcon={<AddCircleOutlinedIcon />}
-              onClick={addQuestion}
-            >
-              Add Question
-            </Button>
-          </div>
+          <Button
+            fullWidth
+            variant="outlined"
+            startIcon={<AddCircleOutlinedIcon />}
+            onClick={addQuestion}
+            className="quizform__add"
+          >
+            Add Question
+          </Button>
         </>
       )}
     </>

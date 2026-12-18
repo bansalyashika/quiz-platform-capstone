@@ -3,10 +3,12 @@ import {
   Alert,
   Button,
   Dialog,
-  DialogActions,
   DialogContent,
   DialogTitle,
+  IconButton,
 } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
+import CheckIcon from "@mui/icons-material/Check";
 import { useNavigate } from "react-router-dom";
 import QuestionTypeModal from "../components/QuestionTypeModal";
 import QuizForm from "../components/QuizForm";
@@ -56,7 +58,12 @@ export default function CreateQuiz() {
         onClose={() => navigate("/")}
       />
 
-      <h1 className="qp-page-title create__title">Create New Quiz</h1>
+      <div className="create__header">
+        <h1 className="qp-page-title create__title">Create New Quiz</h1>
+        <p className="create__subtitle">
+          Add a title, then write your questions and mark the correct answer.
+        </p>
+      </div>
 
       <div className="create__card card">
         <div className="create__body">
@@ -79,27 +86,52 @@ export default function CreateQuiz() {
             </div>
           )}
         </div>
-
-        <div className="create__footer d-flex justify-content-end">
-          <Button
-            variant="contained"
-            onClick={handleSave}
-            disabled={type !== "mcq-single"}
-          >
-            Save
-          </Button>
-        </div>
       </div>
 
-      <Dialog open={successOpen} onClose={handleClose}>
-        <DialogTitle>Success</DialogTitle>
-        <DialogContent>Question created successfully</DialogContent>
-        <DialogActions>
-          <Button onClick={() => navigate("/my-quiz")}>
+      <div className="create__footer d-flex justify-content-end">
+        <Button
+          variant="contained"
+          onClick={handleSave}
+          disabled={type !== "mcq-single"}
+        >
+          Save
+        </Button>
+      </div>
+
+      <Dialog
+        open={successOpen}
+        onClose={handleClose}
+        className="success-modal"
+        aria-labelledby="success-modal-title"
+      >
+        <IconButton
+          className="success-modal__close"
+          aria-label="Close"
+          onClick={handleClose}
+        >
+          <CloseIcon />
+        </IconButton>
+        <DialogContent className="success-modal__content">
+          <span className="success-modal__check" aria-hidden="true">
+            <CheckIcon />
+          </span>
+          <DialogTitle id="success-modal-title" className="success-modal__title">
+            Question created
+          </DialogTitle>
+          <p className="success-modal__message">
+            Your question has been added and is ready to use.
+          </p>
+          <Button
+            variant="contained"
+            className="success-modal__primary"
+            onClick={() => navigate("/my-quiz")}
+          >
             View all questions
           </Button>
-          <Button onClick={handleClose}>Close</Button>
-        </DialogActions>
+          <Button className="success-modal__secondary" onClick={handleClose}>
+            Create another
+          </Button>
+        </DialogContent>
       </Dialog>
     </div>
   );
