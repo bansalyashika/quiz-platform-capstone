@@ -1,49 +1,123 @@
 .home {
   margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
 }
 
 @media (min-width: 768px) {
   .home {
-    margin-top: 6rem;
+    margin-top: 4.5rem;
   }
 }
 
+/* ---------- heading ---------- */
+.home .home__intro {
+  max-width: 640px;
+  margin-bottom: 2.5rem;
+}
+
+.home .home__heading {
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .home .home__heading {
+    font-size: 2.75rem;
+  }
+}
+
+.home .home__subtitle {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: #4b5563;
+  margin: 0;
+}
+
+/* ---------- cards ---------- */
 .home .home__card {
-  border-radius: var(--qp-radius);
-  transition: transform 0.15s ease;
+  height: 100%;
+  border-radius: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .home .home__card:hover {
   transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
 .home .home__card--blue {
   background: var(--qp-card-blue);
+  --home-ink: var(--qp-card-blue-ink);
 }
 
 .home .home__card--pink {
   background: var(--qp-card-pink);
+  --home-ink: var(--qp-card-pink-ink);
 }
 
 .home .home__card--green {
   background: var(--qp-card-green);
+  --home-ink: var(--qp-card-green-ink);
 }
 
 .home .home__card .home__action {
-  height: 180px;
+  height: 100%;
+  min-height: 240px;
+  padding: 1.75rem;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.875rem;
+  text-align: left;
+}
+
+/* ---------- inside a card ---------- */
+.home .home__tile {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--home-ink);
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
 }
 
-.home .home__card .home__icon {
-  font-size: 3rem;
-  opacity: 0.55;
+.home .home__icon {
+  font-size: 1.75rem;
 }
 
-.home__title {
-  font-size: 1.25rem;
+.home .home__title {
+  font-size: 1.375rem;
   font-weight: 700;
+  margin: 0;
+}
+
+.home .home__text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #374151;
+  margin: 0;
+}
+
+.home .home__cta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--home-ink);
+}
+
+.home .home__arrow {
+  font-size: 1.125rem;
+  transition: transform 0.15s ease;
+}
+
+.home .home__card:hover .home__arrow {
+  transform: translateX(4px);
 }

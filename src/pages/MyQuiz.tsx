@@ -115,6 +115,7 @@ export default function MyQuiz() {
 
       <ConfirmDeleteModal
         open={deleteId !== null}
+        quizTitle={quizzes.find((quiz) => quiz.id === deleteId)?.title ?? "This quiz"}
         onYes={() => {
           if (deleteId) dispatch(deleteQuiz(deleteId));
           setDeleteId(null);

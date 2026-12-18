@@ -1,35 +1,42 @@
 .create {
   max-width: 900px;
   margin-top: 2rem;
-  margin-bottom: 3rem;
+  margin-bottom: 0;
 }
 
-.create__title {
+.create .create__header {
   margin-bottom: 1.5rem;
 }
 
-.create__card {
-  overflow: hidden;
-  border-radius: var(--qp-radius);
-  background: var(--qp-white);
+.create .create__title {
+  margin-bottom: 0.25rem;
 }
 
-.create__body {
-  padding: 1rem;
+.create .create__subtitle {
+  margin: 0;
+  color: var(--qp-muted);
 }
 
-@media (min-width: 576px) {
-  .create__body {
-    padding: 2rem;
-  }
+.create .create__card {
+  border: 0;
+  background: transparent;
 }
 
-.create__notice {
+.create .create__body {
+  padding: 0;
+}
+
+.create .create__notice {
   margin-top: 1.5rem;
 }
 
-.create__footer {
-  padding: 1rem;
+/* Save bar stays visible at the bottom while scrolling */
+.create .create__footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 2rem;
+  padding: 1rem 0;
   background: var(--qp-bg);
   border-top: 1px solid var(--qp-border);
 }

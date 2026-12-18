@@ -1,49 +1,126 @@
 .qblock {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--qp-border);
+  border-radius: 12px;
+  background: var(--qp-white);
 }
 
-.qblock__label {
-  font-size: 0.75rem;
+/* ---------- header: number badge + delete ---------- */
+.qblock .qblock__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.qblock .qblock__badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--qp-card-blue);
+  color: var(--qp-card-blue-ink);
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
-.qblock .qblock__question {
-  margin-top: 0.5rem;
+.qblock .qblock__label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
-.qblock .qblock__add-option {
-  margin-top: 0.5rem;
+.qblock .qblock__label--inline {
+  display: inline;
+  margin-right: 0.5rem;
 }
 
-.qblock .qblock__options {
-  margin-top: 0.25rem;
+/* ---------- options header ---------- */
+.qblock .qblock__options-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0.75rem;
 }
 
-.qblock__option {
+.qblock .qblock__count {
+  font-size: 0.8rem;
+  color: var(--qp-muted);
+}
+
+.qblock .qblock__empty {
+  padding: 1.25rem;
+  border: 2px dashed var(--qp-border);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--qp-muted);
+}
+
+/* ---------- option cards ---------- */
+.qblock .qblock__option {
   overflow: hidden;
-  border-radius: var(--qp-radius);
+  border: 2px solid var(--qp-border);
+  border-radius: 12px;
+  background: var(--qp-white);
+  transition: border-color 0.15s ease;
 }
 
-.qblock__option-footer {
-  min-height: 36px;
+.qblock .qblock__option--correct {
+  border-color: var(--qp-success);
+}
+
+.qblock .qblock__option-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem;
+}
+
+.qblock .qblock__letter {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   background: var(--qp-option-footer);
+  color: var(--qp-card-blue-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.qblock .qblock__option-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 38px;
+  padding: 0 0.625rem;
+  background: var(--qp-option-footer);
+}
+
+.qblock .qblock__option--correct .qblock__option-footer {
+  background: var(--qp-card-green);
 }
 
 .qblock .qblock__correct {
   margin: 0;
 }
 
-.qblock__correct-text {
+.qblock .qblock__correct-text {
   font-size: 0.75rem;
   color: var(--qp-muted);
 }
 
-.qblock__correct-text--on {
+.qblock .qblock__correct-text--on {
   color: var(--qp-success);
+  font-weight: 700;
 }
 
-.qblock__error {
-  margin: 0.5rem 0 0;
+.qblock .qblock__error {
+  margin: 0.75rem 0 0;
   font-size: 0.8rem;
   color: var(--qp-danger);
 }

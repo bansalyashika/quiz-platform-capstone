@@ -21,15 +21,26 @@ interface Props {
   onRemove: () => void;
 }
 
-function OptionCard({ top, footer }: { top: ReactNode; footer: ReactNode }) {
+function OptionCard({
+  letter,
+  top,
+  footer,
+  correct = false,
+}: {
+  letter?: string;
+  top: ReactNode;
+  footer: ReactNode;
+  correct?: boolean;
+}) {
   return (
-    <div className="qblock__option card">
-      <div className="qblock__option-top d-flex align-items-center gap-2 p-2">
+    <div
+      className={`qblock__option${correct ? " qblock__option--correct" : ""}`}
+    >
+      <div className="qblock__option-top">
+        {letter && <span className="qblock__letter">{letter}</span>}
         {top}
       </div>
-      <div className="qblock__option-footer d-flex justify-content-end align-items-center px-2">
-        {footer}
-      </div>
+      <div className="qblock__option-footer">{footer}</div>
     </div>
   );
 }
@@ -76,8 +87,8 @@ export default function QuestionBlock({
 
   return (
     <div className="qblock">
-      <div className="d-flex justify-content-end align-items-center gap-2">
-        <span className="qblock__label">Question {index + 1}</span>
+      <div className="qblock__head">
+        <span className="qblock__badge">Question {index + 1}</span>
         {canRemove && (
           <IconButton
             size="small"
@@ -90,32 +101,52 @@ export default function QuestionBlock({
         )}
       </div>
 
+      <label htmlFor={`question-${data.id}`} className="qblock__label">
+        Question text
+      </label>
       <TextField
         fullWidth
+        id={`question-${data.id}`}
         name="question"
         placeholder="Type your question"
         value={data.question}
         onChange={(e) => onChange({ ...data, question: e.target.value })}
         error={!!errors.question}
-        helperText={errors.question}
-        className="qblock__question"
+        helperText={errors.question ?? "10 to 200 characters"}
       />
 
-      <Button
-        startIcon={<AddIcon />}
-        onClick={() => setAdding(true)}
-        disabled={adding}
-        className="qblock__add-option"
-      >
-        Add Option
-      </Button>
+      <div className="qblock__options-head">
+        <div>
+          <span className="qblock__label qblock__label--inline">Options</span>
+          <span className="qblock__count">
+            {data.options.length} added, at least 2 needed
+          </span>
+        </div>
+        <Button
+          variant="outlined"
+          size="small"
+          startIcon={<AddIcon />}
+          onClick={() => setAdding(true)}
+          disabled={adding}
+        >
+          Add Option
+        </Button>
+      </div>
+
+      {data.options.length === 0 && !adding && (
+        <div className="qblock__empty">
+          No options yet. Click “Add Option” to create one.
+        </div>
+      )}
 
       <Grid container spacing={2} className="qblock__options">
-        {data.options.map((opt) => {
+        {data.options.map((opt, i) => {
           const isCorrect = data.correctOptionId === opt.id;
           return (
             <Grid key={opt.id} size={{ xs: 12, sm: 6 }}>
               <OptionCard
+                letter={String.fromCharCode(65 + i)}
+                correct={isCorrect}
                 top={
                   <>
                     <TextField
